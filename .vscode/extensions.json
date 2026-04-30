@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "rangav.vscode-thunder-client",
+    "ms-ossdata.vscode-pgsql",
+    "christian-kohler.path-intellisense",
+    "eamodio.gitlens"
+  ]
+}

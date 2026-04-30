@@ -1,0 +1,96 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Backend: install dependencies",
+      "type": "shell",
+      "command": "npm install",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "presentation": { "panel": "new", "reveal": "always" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Frontend: install dependencies",
+      "type": "shell",
+      "command": "npm install",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "presentation": { "panel": "new", "reveal": "always" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend: start dev server",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "isBackground": true,
+      "presentation": {
+        "panel": "dedicated",
+        "group": "servers",
+        "reveal": "always",
+        "focus": false
+      },
+      "problemMatcher": [
+        {
+          "pattern": [{ "regexp": ".", "file": 1, "location": 2, "message": 3 }],
+          "background": {
+            "activeOnStart": true,
+            "beginsPattern": "^.*nodemon.*starting.*$",
+            "endsPattern": "^.*postgres connected.*$"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Frontend: start dev server",
+      "type": "shell",
+      "command": "npm start",
+      "options": {
+        "cwd": "${workspaceFolder}/frontend",
+        "env": { "BROWSER": "none" }
+      },
+      "isBackground": true,
+      "presentation": {
+        "panel": "dedicated",
+        "group": "servers",
+        "reveal": "always",
+        "focus": false
+      },
+      "problemMatcher": [
+        {
+          "pattern": [{ "regexp": ".", "file": 1, "location": 2, "message": 3 }],
+          "background": {
+            "activeOnStart": true,
+            "beginsPattern": "^.*Starting the development server.*$",
+            "endsPattern": "^.*Compiled successfully.*$"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Run both (backend + frontend)",
+      "dependsOn": ["Backend: start dev server", "Frontend: start dev server"],
+      "dependsOrder": "parallel",
+      "presentation": { "reveal": "always" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Seed database with test data",
+      "type": "shell",
+      "command": "node scripts/seed.js",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "presentation": { "panel": "new", "reveal": "always" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Stop all node processes (kill port 3000 and 5000)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-Command",
+        "Get-NetTCPConnection -LocalPort 3000,5000 -ErrorAction SilentlyContinue | ForEach-Object { try { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue; Write-Host \"stopped PID $($_.OwningProcess)\" } catch {} }; Write-Host done"
+      ],
+      "presentation": { "panel": "new", "reveal": "always" },
+      "problemMatcher": []
+    }
+  ]
+}
